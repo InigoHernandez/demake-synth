@@ -216,8 +216,9 @@ $("stock").addEventListener("click", () => {
 async function preview(kind) {
   if (busy || inst.isOpen()) return;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms)), out = kind === "back", total = 1193;
+  const name = pkg ? pkg.label : "Demake";
   inst.open(out ? { verb: "Going back", what: "M-VAVE's official V15 (a preview)", out, total }
-                : { verb: "Installing", what: "Demake 0.4.25 (a preview)", total });
+                : { verb: "Installing", what: `${name} (a preview)`, total });
   inst.step("start", "FM-1_969"); await wait(1800);
   for (let n = 1; n <= 40; n++) { inst.step("verify", n); await wait(90); }
   inst.step("loader"); await wait(4200);
@@ -226,7 +227,7 @@ async function preview(kind) {
     if (kind === "stop" && n === 700) { inst.finish(WORDS.lost, false); return; }
   }
   inst.step("reboot"); await wait(3600);
-  inst.finish(out ? "Done: your FM-1 runs M-VAVE's official firmware, V15." : "Done: your FM-1 runs Demake 0.4.25.", true);
+  inst.finish(out ? "Done: your FM-1 runs M-VAVE's official firmware, V15." : `Done: your FM-1 runs ${name}.`, true);
 }
 const previewHash = () => { const m = /^#preview(?:-(stop|back))?$/.exec(location.hash); if (m) preview(m[1] || "in"); };
 addEventListener("hashchange", previewHash);

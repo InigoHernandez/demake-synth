@@ -1,8 +1,8 @@
 {
-  "file": "demake-0.4.25.fwsc",
-  "version": "0.4.25",
-  "date": "2026-11-15",
+  "file": "demake-1.0.0.fwsc",
+  "version": "1.0.0",
+  "date": "2026-12-14",
   "product": "FM-1_969",
-  "sha256": "426b322abb001271eab63787463884395c73641be35830f6f3ac630bf0b3bd48",
-  "note": "Every FM-1, the newer chip 0xB36014 too: saving and updates work on both flash chips."
+  "sha256": "30596a2c4ea92f966a1d6f69edd967cabf6b9f5cda12f8f7e416ba8d675fc6d8",
+  "note": "Out of beta: 0.4.25, run on both flash chips, as 1.0."
 }
